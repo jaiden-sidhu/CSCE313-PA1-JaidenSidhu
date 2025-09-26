@@ -1,0 +1,7 @@
+Question 1:
+
+For a 100 MB file, the required processing time is 26.74 files.
+
+Question 2:
+
+Each file is broken into chunks limited by buffercapacity. For each chunk, the client sends a request and waits for the server response. More chunks leads to more requests, which means more processing time. Additionally, even if the file is small, there is a fixed overhead per request (writing and reading the FIFO, context switching, etc.). For larger files, this overhead is repeated multiple times.
